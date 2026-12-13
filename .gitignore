@@ -1,0 +1,9 @@
+target/
+.idea/
+.vscode/
+*.class
+*.log
+# Keep user data out of source control unless intentionally versioned.
+data/*.txt
+
+dist/

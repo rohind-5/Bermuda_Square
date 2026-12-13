@@ -1,0 +1,194 @@
+﻿
+========== BermudaSquareApp.java ==========
+
+BermudaSquareApp.java:33:    private final Preferences preferences = 
+Preferences.userNodeForPackage(BermudaSquareApp.class);
+BermudaSquareApp.java:34:    private ThemeManager.Theme selectedTheme = loadTheme();
+BermudaSquareApp.java:44:    private Scene scene(Node root, double w, double h) {
+BermudaSquareApp.java:55:    private ThemeManager.Theme loadTheme() {
+BermudaSquareApp.java:60:    private StackPane wallpaperRoot(String resourceName) {
+BermudaSquareApp.java:82:    private void styleDialog(Dialog<?> dialog, String wallpaperName) {
+BermudaSquareApp.java:94:    private void applyTheme(ThemeManager.Theme theme) {
+BermudaSquareApp.java:101:    private static final class ParentShim { static javafx.scene.Parent wrap(Node n) { if (n 
+instanceof javafx.scene.Parent p) return p; StackPane pane = new StackPane(n); return pane; } }
+BermudaSquareApp.java:103:    private void showLogin() {
+BermudaSquareApp.java:124:    private Node logoView(double size) {
+BermudaSquareApp.java:151:    private Label fieldLabel(String s) { Label l = new Label(s); 
+l.setTextFill(Color.web("#8e9ab5")); l.setFont(Font.font("Segoe UI", 10)); return l; }
+BermudaSquareApp.java:152:    private void attemptLogin(String u, String p, String r, Label error) {
+BermudaSquareApp.java:160:    private void showDashboard() {
+BermudaSquareApp.java:183:    private Node settings() {
+BermudaSquareApp.java:194:    private Tab tab(String name, Node content) { Tab t = new Tab(name); 
+t.setContent(content); return t; }
+BermudaSquareApp.java:195:    private VBox page(String heading, String description) {
+BermudaSquareApp.java:198:    private String safeEmployeeName(String u) { try { return DataManager.employeeName(u); } 
+catch (Exception e) { return u; } }
+BermudaSquareApp.java:199:    private Node overview() {
+BermudaSquareApp.java:209:    private Node metric(String name, String value, String desc, String accent) {
+BermudaSquareApp.java:213:    private String countProducts() { try { return 
+Integer.toString(DataManager.products().size()); } catch (Exception e) { return "!"; } }
+BermudaSquareApp.java:214:    private String countPending() { try { return 
+Long.toString(DataManager.read(DataManager.REQUESTS).stream().filter(s -> { String[] f=DataManager.fields(s); return 
+f.length>=9 && f[8].equalsIgnoreCase("PENDING"); }).count()); } catch(Exception e){return "!";} }
+BermudaSquareApp.java:215:    private String countActive() { try { return 
+Long.toString(DataManager.employees().stream().filter(e -> e[5].equalsIgnoreCase("ACTIVE")).count()); } 
+catch(Exception e){return "!";} }
+BermudaSquareApp.java:216:    private String countBills() { try { return 
+Long.toString(DataManager.read(DataManager.BILLS).stream().filter(s -> s.startsWith("BILLTOTAL|")).count()); } 
+catch(Exception e){return "!";} }
+BermudaSquareApp.java:218:    private Node inventoryView() {
+BermudaSquareApp.java:227:    private Node inventoryAdmin() {
+BermudaSquareApp.java:236:    private TextField productSearchField() { TextField search = new TextField(); 
+search.setPromptText("⌕  Search by product, ID, or category..."); search.getStyleClass().add("search-field"); return 
+search; }
+BermudaSquareApp.java:237:    private void filterTable(TableView<List<String>> table, List<List<String>> source, 
+String query) {
+BermudaSquareApp.java:238:        String q = query == null ? "" : query.trim().toLowerCase(Locale.ROOT);
+BermudaSquareApp.java:244:    private List<List<String>> stockRows() {
+BermudaSquareApp.java:248:    private void addProduct(TableView<List<String>> table) {
+BermudaSquareApp.java:252:            String id = required(f.get(0)), name = required(f.get(1)), category = 
+required(f.get(2));
+BermudaSquareApp.java:254:            int q = Integer.parseInt(required(f.get(3))), low = 
+Integer.parseInt(required(f.get(6))); double cost = Double.parseDouble(required(f.get(4))), price = 
+Double.parseDouble(required(f.get(5)));
+BermudaSquareApp.java:261:    private void adjustStock(TableView<List<String>> table) {
+BermudaSquareApp.java:267:    private void recordPurchase(TableView<List<String>> table) {
+BermudaSquareApp.java:271:            String[] p=findProduct(query); if(p==null) throw new 
+IllegalArgumentException("Product not found."); String id=p[0]; if(qty<=0||cost<0) throw new 
+IllegalArgumentException("Quantity must be positive and cost non-negative.");
+BermudaSquareApp.java:277:    private Node employees() {
+BermudaSquareApp.java:284:    private List<List<String>> employeeRows() { try { List<List<String>> out=new 
+ArrayList<>(); for(String[] e:DataManager.employees()) out.add(Arrays.asList(Arrays.copyOf(e,6))); return 
+out;}catch(Exception ex){alert("Employee data error",ex.getMessage());return new ArrayList<>();} }
+BermudaSquareApp.java:285:    private void addEmployee(TableView<List<String>> table) {
+BermudaSquareApp.java:292:    private Node workerRequests() {
+BermudaSquareApp.java:297:    private void newRequest(TableView<List<String>> table) {
+BermudaSquareApp.java:301:            String rid=DataManager.nextId(DataManager.REQUESTS,"REQ");String line=String.join
+("|",rid,type.get(),DataManager.now(),employeeIdForUser(username),DataManager.clean(username),DataManager.clean(id),Int
+eger.toString(qty),DataManager.clean(reason),"PENDING");
+BermudaSquareApp.java:306:    private Node requests() {
+BermudaSquareApp.java:311:    private List<List<String>> requestRows(boolean all) {
+BermudaSquareApp.java:314:    private void resolveRequest(TableView<List<String>> table,boolean approve) {
+BermudaSquareApp.java:323:    private String employeeIdForUser(String user) {
+BermudaSquareApp.java:328:    private String nextBillId() throws IOException {
+BermudaSquareApp.java:331:            String[] f = DataManager.fields(line);
+BermudaSquareApp.java:339:    private Node billing() {
+BermudaSquareApp.java:349:            String[] p = findProduct(required(product)); int q = 
+Integer.parseInt(required(qty));
+BermudaSquareApp.java:351:            String id = p[0]; if (q <= 0) throw new IllegalArgumentException("Quantity must 
+be positive."); if (Integer.parseInt(p[3]) < q) throw new IllegalArgumentException("Insufficient stock.");
+BermudaSquareApp.java:352:            double price = Double.parseDouble(p[5]), total = price * q; String billId = 
+nextBillId(); String dt = DataManager.now(), emp = employeeIdForUser(username);
+BermudaSquareApp.java:362:    private String[] findProduct(String query) throws IOException {
+BermudaSquareApp.java:364:        String[] exact = DataManager.product(query.trim()); if (exact != null) return exact;
+BermudaSquareApp.java:365:        String q = query.trim().toLowerCase(Locale.ROOT);
+BermudaSquareApp.java:370:    private Node purchases() {
+BermudaSquareApp.java:373:    private List<List<String>> purchaseRows(){try{List<List<String>> out=new 
+ArrayList<>();for(String l:DataManager.read(DataManager.PURCHASES)){String[] f=DataManager.fields(l);List<String> 
+row=new ArrayList<>(Arrays.asList(f));while(row.size()<7)row.add("");out.add(row.subList(0,7));}return 
+out;}catch(Exception ex){alert("Purchase data error",ex.getMessage());return new ArrayList<>();}}
+BermudaSquareApp.java:374:    private Node salaries() {
+BermudaSquareApp.java:377:    private List<List<String>> salaryRows(){try{List<List<String>> out=new 
+ArrayList<>();for(String l:DataManager.read(DataManager.SALARIES)){String[] 
+f=DataManager.fields(l);if(f.length>=4)out.add(Arrays.asList(Arrays.copyOf(f,4)));}return out;}catch(Exception 
+ex){alert("Salary data error",ex.getMessage());return new ArrayList<>();}}
+BermudaSquareApp.java:378:    private void allocateSalary(TableView<List<String>> table){List<TextField> 
+f=fields("Salary month (YYYY-MM)","Employee ID","Amount");if(!formDialog("Record salary payment",List.of("Salary 
+month","Employee ID","Amount"),f))return;try{String 
+month=required(f.get(0)),emp=required(f.get(1));if(!month.matches("\\d{4}-\\d{2}"))throw new 
+IllegalArgumentException("Month must use YYYY-MM format.");double 
+amount=Double.parseDouble(required(f.get(2)));if(amount<0)throw new IllegalArgumentException("Amount cannot be 
+negative.");if(DataManager.employees().stream().noneMatch(e->e[0].equalsIgnoreCase(emp)))throw new 
+IllegalArgumentException("Employee ID not found.");DataManager.append(DataManager.SALARIES,String.join("|",DataManager.
+now(),month,emp,Double.toString(amount)));table.setItems(rows(salaryRows()));info("Salary payment 
+recorded.");}catch(Exception ex){alert("Salary not recorded",ex.getMessage());}}
+BermudaSquareApp.java:380:    private Node bills() {
+BermudaSquareApp.java:395:    private List<List<String>> billRows(){try{List<List<String>> out=new 
+ArrayList<>();for(String l:DataManager.read(DataManager.BILLS)){String[] f=DataManager.fields(l);if(f.length>=6&&f[0].e
+quals("BILLTOTAL"))out.add(Arrays.asList(f[1],f[2],f[3],f[4],f[5]));}return out;}catch(Exception ex){alert("Bill data 
+error",ex.getMessage());return new ArrayList<>();}}
+BermudaSquareApp.java:397:    private TableView<List<String>> table(List<String> headers,List<List<String>> 
+data){TableView<List<String>> t=new 
+TableView<>();t.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);for(int 
+i=0;i<headers.size();i++){final int index=i;TableColumn<List<String>,String> c=new 
+TableColumn<>(headers.get(i));c.setCellValueFactory(v->new ReadOnlyStringWrapper(index<v.getValue().size()?v.getValue()
+.get(index):""));c.setMinWidth(80);t.getColumns().add(c);}t.setItems(rows(data));t.setPlaceholder(new Label("No 
+records to display."));return t;}
+BermudaSquareApp.java:398:    private ObservableList<List<String>> rows(List<List<String>> data){return 
+FXCollections.observableArrayList(data);}
+BermudaSquareApp.java:399:    private List<TextField> fields(String... prompts){List<TextField> out=new 
+ArrayList<>();for(String p:prompts){TextField f=new TextField();f.setPromptText(p);out.add(f);}return out;}
+BermudaSquareApp.java:400:    private boolean formDialog(String title,List<String> labels,List<TextField> 
+fields){Dialog<ButtonType>d=new Dialog<>();d.setTitle(title);d.setHeaderText("Enter the required details");ButtonType 
+save=new ButtonType("Save",ButtonBar.ButtonData.OK_DONE);d.getDialogPane().getButtonTypes().addAll(save,ButtonType.CANC
+EL);GridPane g=new GridPane();g.setHgap(12);g.setVgap(10);g.setPadding(new Insets(14));for(int i=0;i<fields.size();i++)
+{g.add(fieldLabel(labels.get(i).toUpperCase(Locale.ROOT)),0,i);g.add(fields.get(i),1,i);fields.get(i).setPrefWidth(300)
+;}d.getDialogPane().setContent(g);styleDialog(d, "dialog-wallpaper.jpg");return 
+d.showAndWait().filter(save::equals).isPresent();}
+BermudaSquareApp.java:401:    private String required(TextField f){String 
+s=f.getText()==null?"":f.getText().trim();if(s.isEmpty())throw new IllegalArgumentException("All required fields must 
+be filled.");return s;}
+BermudaSquareApp.java:402:    private boolean confirm(String title,String message){Alert a=new Alert(Alert.AlertType.CO
+NFIRMATION,message,ButtonType.YES,ButtonType.NO);a.setTitle(title);a.setHeaderText(null);styleDialog(a, 
+"dialog-wallpaper.jpg");return a.showAndWait().filter(b->b==ButtonType.YES).isPresent();}
+BermudaSquareApp.java:403:    private void info(String message){Alert a=new 
+Alert(Alert.AlertType.INFORMATION,message,ButtonType.OK);a.setTitle("Bermuda 
+Square");a.setHeaderText(null);styleDialog(a, "dialog-wallpaper.jpg");a.showAndWait();}
+BermudaSquareApp.java:404:    private void alert(String title,String message){Alert a=new 
+Alert(Alert.AlertType.ERROR,message==null?"Unknown 
+error":message,ButtonType.OK);a.setTitle(title);a.setHeaderText(null);styleDialog(a, 
+"error-wallpaper.jpg");a.showAndWait();}
+BermudaSquareApp.java:406:    public static void main(String[] args){launch(args);}
+
+========== DataManager.java ==========
+DataManager.java:12:    private static final Path ROOT = Paths.get(System.getProperty("bermuda.home", 
+".")).toAbsolutePath().normalize();
+DataManager.java:13:    private static final Path DATA = ROOT.resolve("data");
+DataManager.java:14:    public static final Path ACCOUNTS = DATA.resolve("AccDet.txt");
+DataManager.java:15:    public static final Path BILLS = DATA.resolve("billDet.txt");
+DataManager.java:16:    public static final Path STOCK = DATA.resolve("prodStock.txt");
+DataManager.java:17:    public static final Path REQUESTS = DATA.resolve("requests.txt");
+DataManager.java:18:    public static final Path EMPLOYEES = DATA.resolve("employees.txt");
+DataManager.java:19:    public static final Path PURCHASES = DATA.resolve("purchases.txt");
+DataManager.java:20:    public static final Path SALARIES = DATA.resolve("salaries.txt");
+DataManager.java:21:    private static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("yyyy-MM-dd 
+HH:mm:ss");
+DataManager.java:22:    private DataManager() {}
+DataManager.java:24:    public static void init() throws IOException {
+DataManager.java:39:    public static List<String> read(Path p) throws IOException {
+DataManager.java:43:    public static void append(Path p, String line) throws IOException {
+DataManager.java:48:    public static void overwrite(Path p, List<String> lines) throws IOException {
+DataManager.java:51:    public static String now() { return LocalDateTime.now().format(TIME); }
+DataManager.java:52:    public static String clean(String s) { return s == null ? "" : s.trim().replace('|', 
+'/').replace('\n', ' ').replace('\r', ' '); }
+DataManager.java:53:    public static String[] fields(String line) { return line.split("\\|", -1); }
+DataManager.java:54:    public static boolean authenticate(String username, String password, String role) throws 
+IOException {
+DataManager.java:56:            String[] f = fields(l);
+DataManager.java:61:                    boolean employeeRecordExists = read(EMPLOYEES).stream().anyMatch(e -> { 
+String[] ef = fields(e); return ef.length >= 4 && ef[2].equals(username); });
+DataManager.java:69:    public static List<String[]> products() throws IOException {
+DataManager.java:74:    public static String[] product(String id) throws IOException {
+DataManager.java:78:    public static void changeStock(String id, int delta) throws IOException {
+DataManager.java:81:            String[] f = fields(rows.get(i));
+DataManager.java:83:                int q = Integer.parseInt(f[3]) + delta;
+DataManager.java:91:    public static String nextId(Path path, String prefix) throws IOException {
+DataManager.java:96:    public static boolean hasUsername(String username) throws IOException {
+DataManager.java:99:    public static List<String[]> employees() throws IOException {
+DataManager.java:102:    public static void addEmployee(String name, String username, String password, String role, 
+double salary) throws IOException {
+DataManager.java:104:        String id = nextId(EMPLOYEES, "EMP");
+DataManager.java:108:    public static void deactivateEmployee(String employeeId) throws IOException {
+DataManager.java:115:    public static String usernameForEmployee(String id) throws IOException { for (String[] e : 
+employees()) if (e[0].equalsIgnoreCase(id)) return e[2]; return ""; }
+DataManager.java:116:    public static String employeeName(String username) throws IOException { for (String[] e : 
+employees()) if (e[2].equalsIgnoreCase(username)) return e[1]; return username; }
+
+========== ThemeManager.java ==========
+ThemeManager.java:24:        public String styleClass() { return styleClass; }
+ThemeManager.java:28:    private ThemeManager() {}
+ThemeManager.java:30:    public static void apply(Scene scene, Theme theme) {
+ThemeManager.java:37:    public static FadeTransition fadeIn(Node node) {
+ThemeManager.java:47:    public static Animation pulseGlow(Region region) {
+
+
